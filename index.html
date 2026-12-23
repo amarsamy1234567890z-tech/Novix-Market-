@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10101a">
+  <title>NOVIX Market | تسوّق بذكاء</title>
+  <style>
+    :root{--bg:#0d0d16;--panel:#171725;--panel2:#202033;--purple:#a970ff;--muted:#aaa9bd;--line:#302d43}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Tahoma,sans-serif}
+    a{color:inherit;text-decoration:none}header{padding:18px 5%;background:#151522;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .logo{font-size:25px;font-weight:800;color:var(--purple);letter-spacing:.4px}.tag{color:var(--muted);font-size:12px;margin-top:4px}
+    .hero{margin:24px auto 18px;width:90%;padding:30px 24px;border-radius:20px;background:linear-gradient(125deg,#43236e,#1c1b34 70%);border:1px solid #574078}
+    .hero h1{font-size:clamp(24px,5vw,38px);margin:0 0 10px}.hero p{color:#ded5ec;line-height:1.8;margin:0}
+    .search-wrap{width:90%;margin:18px auto}.search-wrap input{width:100%;padding:15px 17px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:white;font-size:16px;outline:none}
+    .section-head{width:90%;margin:26px auto 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.section-head h2{font-size:20px;margin:0}
+    .filters{width:90%;margin:0 auto 18px;display:flex;gap:9px;overflow-x:auto;padding-bottom:5px}
+    .filter{border:1px solid var(--line);background:var(--panel);color:#ddd;padding:10px 16px;border-radius:30px;white-space:nowrap;cursor:pointer}
+    .filter.active,.filter:hover{background:#3a2758;border-color:var(--purple);color:#fff}
+    .grid{width:90%;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+    .card:hover{transform:translateY(-3px);border-color:#7754a8}
+    .product-art{height:145px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#393052,#1b1a2a 70%);font-size:55px}
+    .info{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}.category{font-size:11px;color:#c6a5ff}.info h3{font-size:16px;line-height:1.5;margin:0}.desc{font-size:12px;color:var(--muted);line-height:1.6;min-height:38px}
+    .price{font-weight:bold;color:#d6b8ff;font-size:18px}.store{font-size:11px;color:var(--muted)}
+    .buy{display:block;text-align:center;background:var(--purple);color:#160d22;padding:11px;border-radius:10px;font-weight:bold;margin-top:auto}.buy:hover{background:#c39bff}
+    .notice{width:90%;margin:20px auto;padding:13px 15px;border:1px solid #51412b;background:#282116;color:#e9d6ac;border-radius:12px;font-size:12px;line-height:1.8}
+    .empty{display:none;text-align:center;color:var(--muted);padding:35px}
+    footer{text-align:center;padding:30px 15px;color:#777;font-size:12px;line-height:1.8;margin-top:35px;border-top:1px solid var(--line)}
+    @media(max-width:480px){header{padding:16px 5%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-art{height:115px;font-size:42px}.info{padding:11px}.info h3{font-size:14px}.desc{font-size:11px}.price{font-size:16px}.buy{font-size:12px;padding:10px}}
+  </style>
+</head>
+<body>
+<header>
+  <div><div class="logo">NOVIX Market</div><div class="tag">One Store. Thousands of Products.</div></div>
+  <div class="tag">تسوّق بذكاء</div>
+</header>
+
+<section class="hero">
+  <h1>اكتشف منتجاتك المفضلة</h1>
+  <p>إكسسوارات موبايل وإلكترونيات مختارة من متاجر معروفة. قارن التفاصيل قبل الشراء وانتقل إلى المتجر لإتمام طلبك.</p>
+</section>
+
+<div class="search-wrap">
+  <input id="search" type="search" placeholder="ابحث عن سماعة أو شاحن أو باور بانك..." aria-label="ابحث عن منتج">
+</div>
+
+<div class="section-head"><h2>تسوّق حسب القسم</h2></div>
+<nav class="filters" aria-label="تصنيفات المنتجات">
+  <button class="filter active" data-category="الكل">الكل</button>
+  <button class="filter" data-category="سماعات">سماعات</button>
+  <button class="filter" data-category="شواحن">شواحن</button>
+  <button class="filter" data-category="باور بانك">باور بانك</button>
+</nav>
+
+<div class="section-head"><h2>منتجات إلكترونية</h2><span class="tag" id="count"></span></div>
+<main class="grid" id="products"></main>
+<div class="empty" id="empty">مفيش منتجات مطابقة لبحثك.</div>
+
+<div class="notice">
+  الأسعار والمخزون قد يتغيران؛ تأكد منهما في صفحة المتجر قبل الشراء. روابط الشراء الحالية روابط للمتاجر/صفحات العرض وليست روابط عمولة شخصية. سنستبدلها بروابط الأفلييت المعتمدة بعد تفعيل حساب الشراكة.
+</div>
+
+<footer>© 2026 NOVIX Market<br>جميع الحقوق محفوظة</footer>
+
+<script>
+const products = [
+  {name:"Anker Soundcore R50i VI",category:"سماعات",price:"حوالي 843 جنيه",desc:"سماعات لاسلكية من Soundcore؛ تحقق من اللون والتوافر في المتجر.",icon:"🎧",url:"https://eg.pricena.com/en/audio/%D9%85%D8%B4%D8%BA%D9%84%D8%A7%D8%AA-%D8%A5%D9%85-%D8%A8%D9%8A-%D8%AB%D8%B1%D9%8A/brand/anker",store:"Amazon Egypt / Pricena"},
+  {name:"Anker Soundcore R50i NC",category:"سماعات",price:"حوالي 1,242 جنيه",desc:"سماعات لاسلكية بخاصية عزل الضوضاء؛ راجع تفاصيل الإصدار.",icon:"🎧",url:"https://www.noon.com/egypt-en/electronics-and-mobiles/anker/",store:"Noon Egypt"},
+  {name:"Anker 312 USB-C 20W",category:"شواحن",price:"حوالي 378 جنيه",desc:"شاحن USB-C بقدرة 20W؛ تأكد من توافقه مع جهازك.",icon:"🔌",url:"https://eg.pricena.com/en/brands/anker",store:"Amazon Egypt / Pricena"},
+  {name:"Anker Zolo Power Bank 20,000mAh",category:"باور بانك",price:"حوالي 1,300 جنيه",desc:"بطارية محمولة بسعة 20,000mAh؛ راجع قدرة الشحن والمنافذ.",icon:"🔋",url:"https://www.noon.com/egypt-en/anker-all/",store:"Noon Egypt"},
+  {name:"Anker Nano 45W Charger",category:"شواحن",price:"حوالي 995 جنيه",desc:"شاحن USB-C صغير بقدرة 45W؛ تحقق من دعم جهازك.",icon:"⚡",url:"https://eg.pricena.com/en/brands/anker",store:"Amazon Egypt / Pricena"}
+];
+let activeCategory = "الكل";
+const grid = document.getElementById("products");
+const search = document.getElementById("search");
+function render(){
+  const q = search.value.trim().toLowerCase();
+  const shown = products.filter(p => (activeCategory==="الكل" || p.category===activeCategory) && (p.name+" "+p.category+" "+p.desc).toLowerCase().includes(q));
+  grid.innerHTML = shown.map(p => `
+    <article class="card">
+      <div class="product-art" aria-hidden="true">${p.icon}</div>
+      <div class="info">
+        <span class="category">${p.category}</span>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="price">${p.price}</div>
+        <div class="store">متوفر عبر: ${p.store}</div>
+        <a class="buy" href="${p.url}" target="_blank" rel="noopener noreferrer">شاهد المنتج في المتجر</a>
+      </div>
+    </article>`).join("");
+  document.getElementById("count").textContent = shown.length+" منتجات";
+  document.getElementById("empty").style.display = shown.length ? "none" : "block";
+}
+document.querySelectorAll(".filter").forEach(btn => btn.addEventListener("click",()=>{
+  activeCategory=btn.dataset.category;
+  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));
+  render();
+}));
+search.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
